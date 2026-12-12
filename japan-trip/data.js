@@ -39,20 +39,20 @@ const PLACES = [
   { name: "Kansai Airport (KIX)",  city: "Osaka", lat: 34.4320, lng: 135.2304, kind: "airport", day: 8 }
 ];
 
-// Day-by-day plan (draft). Edit freely.
+// Day-by-day plan (draft, updated 12 Dec 2026). Easy pace: one main outing a day, rest after lunch.
 const ITINERARY = [
-  { day: "Apr 2 (Fri)",  city: "Bengaluru", morning: "Depart BLR 11:35 (SQ509)", afternoon: "Singapore layover 3h50 (SIN T3→T2)", evening: "SQ636 departs SIN 22:50, overnight flight" },
-  { day: "Apr 3 (Sat)",  city: "Tokyo", morning: "Land HND T3 06:45, immigration, hotel luggage drop", afternoon: "Ueno Park (blossom, flat, stroller-friendly)", evening: "Early dinner, rest" },
-  { day: "Apr 4 (Sun)",  city: "Tokyo", morning: "Senso-ji, Asakusa", afternoon: "Shinjuku Gyoen (check entry & stroller rules)", evening: "Shibuya Crossing, back by 7pm" },
-  { day: "Apr 5 (Mon)",  city: "Tokyo", morning: "Flex: Chidorigafuchi / Meguro River if in bloom", afternoon: "Rest / shopping", evening: "Pack" },
-  { day: "Apr 6 (Tue)",  city: "Tokyo", morning: "Meiji Shrine (forest walk, flat) / Omotesando", afternoon: "Rest at hotel", evening: "Early dinner nearby" },
-  { day: "Apr 7 (Wed)",  city: "Tokyo", morning: "Flex: Imperial Palace East Gardens / Ginza", afternoon: "Rest / shopping", evening: "Pack, send luggage ahead (takkyubin)" },
-  { day: "Apr 8 (Thu)",  city: "Tokyo → Kyoto", morning: "Check out Tokyo hotel, Tokyo Station", afternoon: "Tokaido Shinkansen Nozomi ~2h15, check in Kyoto hotel (≈3h door to door)", evening: "Kyoto Station area dinner" },
-  { day: "Apr 9 (Fri)",  city: "Kyoto", morning: "Fushimi Inari (go early)", afternoon: "Kiyomizu-dera, Higashiyama", evening: "Gion walk, early night" },
-  { day: "Apr 10 (Sat)", city: "Kyoto", morning: "Arashiyama bamboo grove", afternoon: "Rest at hotel", evening: "Flex" },
-  { day: "Apr 11 (Sun)", city: "Kyoto", morning: "Kinkaku-ji / Philosopher's Path", afternoon: "Nishiki Market, Nijo Castle", evening: "Buffer" },
-  { day: "Apr 12 (Mon)", city: "Kyoto", morning: "Flex: Nara day trip (deer park, 45 min by JR) or Osaka half-day", afternoon: "Pack, souvenirs", evening: "Early night" },
-  { day: "Apr 13 (Tue)", city: "Kyoto → KIX", morning: "Check out of Airbnb, store luggage", afternoon: "Free time near Kyoto Station", evening: "Haruka to KIX ~17:00–18:00, SQ flight departs 23:25 (arrive BLR 10:40 on 14 Apr)" }
+  { day: "Apr 2 (Fri)",  city: "Bengaluru → Tokyo", morning: "Fly out via Singapore", afternoon: "Singapore layover (change terminal)", evening: "Overnight flight to Haneda" },
+  { day: "Apr 3 (Sat)",  city: "Tokyo", morning: "Land Haneda early, Keikyu to Shinagawa, leave bags at hotel", afternoon: "Rest; Maxell Aqua Park Shinagawa if everyone is awake", evening: "Check in 15:00, early dinner" },
+  { day: "Apr 4 (Sun)",  city: "Tokyo", morning: "Senso-ji and Nakamise, Asakusa (before 9:00)", afternoon: "Sumida Park riverside (late blossoms), rest", evening: "Tokyo Skytree deck (open to 22:00, book online)" },
+  { day: "Apr 5 (Mon)",  city: "Mt Fuji day trip", morning: "Fuji Excursion train from Shinjuku (~1h50) or highway bus (~2h)", afternoon: "Kawaguchiko: Panoramic Ropeway, lake walk, Oishi Park. Skip Chureito (400 steps)", evening: "Back to Tokyo. Swap with Apr 6 if Fuji forecast is cloudy" },
+  { day: "Apr 6 (Tue)",  city: "Tokyo", morning: "Shinjuku Gyoen garden (9:00–18:00)", afternoon: "Rest at hotel", evening: "Optional: Meiji Jingu / Harajuku, or stay in" },
+  { day: "Apr 7 (Wed)",  city: "Tokyo", morning: "Tokyo Disney (Land or Sea), weekday", afternoon: "Disney, parade", evening: "Leave before fireworks. Pack; hand suitcases to hotel desk if forwarding to Kyoto" },
+  { day: "Apr 8 (Thu)",  city: "Tokyo → Kyoto", morning: "Nozomi Shinkansen from Shinagawa (~2h10). Big suitcases need an oversized-baggage seat", afternoon: "Check in from 15:00", evening: "Nishiki Market, Kamo river walk" },
+  { day: "Apr 9 (Fri)",  city: "Kyoto", morning: "Fushimi Inari before 9:00 (lower gate tunnels only)", afternoon: "Rest", evening: "Gion and Shirakawa canal walk" },
+  { day: "Apr 10 (Sat)", city: "Kyoto", morning: "Arashiyama early: bamboo grove, Tenryu-ji", afternoon: "Togetsukyo bridge, riverside, rest", evening: "Easy dinner near stay" },
+  { day: "Apr 11 (Sun)", city: "Nara day trip", morning: "JR to Nara (~45 min), deer park", afternoon: "Todai-ji Great Buddha Hall (7:30–17:30)", evening: "Back to Kyoto" },
+  { day: "Apr 12 (Mon)", city: "Kyoto", morning: "Kiyomizu-dera early (steep: baby carrier, not stroller)", afternoon: "Sannenzaka down to Yasaka Shrine, Maruyama Park", evening: "Pack, souvenirs" },
+  { day: "Apr 13 (Tue)", city: "Kyoto → Osaka → KIX", morning: "Check out by 11:00, train to Osaka Station, store bags (Crosta, till 20:00)", afternoon: "Osaka Castle park or Dotonbori, early dinner in Umeda", evening: "To Kansai airport by ~20:30 for the late-night flight. Easier option: stay in Kyoto, Haruka direct (~80 min)" }
 ];
 
 // Candidates / options for comparison (02-options)
@@ -84,7 +84,13 @@ const TODO = [
   { task: "Pay Tokyo hotel (MMT) before 27 Mar 2027",         date: "2027-03-27", done: false },
   { task: "Travel insurance",                                 date: null, done: false },
   { task: "Book Shinkansen seats (opens ~1 month before)",    date: null, done: false },
-  { task: "Pocket WiFi / eSIM",                               date: null, done: false }
+  { task: "Pocket WiFi / eSIM",                               date: null, done: false },
+  { task: "Book Disney 1-day tickets for 7 Apr (sale opens 7 Feb, 2 PM Japan / 10:30 AM India)", date: "2027-02-07", done: false },
+  { task: "Book Fuji Excursion seats for 5 Apr (opens 5 Mar, 10 AM Japan time; sells out)",      date: "2027-03-05", done: false },
+  { task: "Book Shinkansen 8 Apr with oversized-baggage seat (opens ~8 Mar)",                     date: "2027-03-08", done: false },
+  { task: "Book Haruka seats for 13 Apr (opens ~13 Mar)",                                          date: "2027-03-13", done: false },
+  { task: "Decide: forward suitcases Tokyo → Kyoto, or carry on Shinkansen",                       date: null, done: false },
+  { task: "Decide: 13 Apr Osaka afternoon or quiet Kyoto day",                                     date: null, done: false }
 ];
 
 // Budget in INR. Fill planned/actual; null = unknown.
