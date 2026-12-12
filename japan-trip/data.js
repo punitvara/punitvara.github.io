@@ -42,17 +42,17 @@ const PLACES = [
 // Day-by-day plan (draft, updated 12 Dec 2026). Easy pace: one main outing a day, rest after lunch.
 const ITINERARY = [
   { day: "Apr 2 (Fri)",  city: "Bengaluru → Tokyo", morning: "Fly out via Singapore", afternoon: "Singapore layover (change terminal)", evening: "Overnight flight to Haneda" },
-  { day: "Apr 3 (Sat)",  city: "Tokyo", morning: "Land Haneda early, Keikyu to Shinagawa, leave bags at hotel", afternoon: "Rest; Maxell Aqua Park Shinagawa if everyone is awake", evening: "Check in 15:00, early dinner" },
-  { day: "Apr 4 (Sun)",  city: "Tokyo", morning: "Senso-ji and Nakamise, Asakusa (before 9:00)", afternoon: "Sumida Park riverside (late blossoms), rest", evening: "Tokyo Skytree deck (open to 22:00, book online)" },
-  { day: "Apr 5 (Mon)",  city: "Mt Fuji day trip", morning: "Fuji Excursion train from Shinjuku (~1h50). Backup: highway bus from Busta Shinjuku (~2h)", afternoon: "Kawaguchiko: Panoramic Ropeway, lake walk, Oishi Park. Skip Chureito (400 steps)", evening: "Back to Tokyo. Swap with Apr 6 if Fuji forecast is cloudy" },
-  { day: "Apr 6 (Tue)",  city: "Tokyo", morning: "Shinjuku Gyoen garden (9:00–18:00)", afternoon: "Rest at hotel", evening: "Optional: Meiji Jingu / Harajuku, or stay in" },
-  { day: "Apr 7 (Wed)",  city: "Tokyo", morning: "Tokyo Disneyland, weekday", afternoon: "Disneyland, parade", evening: "Leave before fireworks. Pack" },
-  { day: "Apr 8 (Thu)",  city: "Tokyo → Kyoto", morning: "Nozomi Shinkansen from Shinagawa (~2h10), suitcases with us in a booked big-bag seat. Seat E (right side) for Mt Fuji views", afternoon: "Check in from 15:00", evening: "Nishiki Market, Kamo river walk" },
-  { day: "Apr 9 (Fri)",  city: "Kyoto", morning: "Fushimi Inari before 9:00 (lower gate tunnels only)", afternoon: "Rest", evening: "Gion and Shirakawa canal walk" },
-  { day: "Apr 10 (Sat)", city: "Kyoto", morning: "Arashiyama early: bamboo grove, Tenryu-ji", afternoon: "Togetsukyo bridge, riverside, rest. Option: Sagano Romantic Train (~25 min scenic ride)", evening: "Easy dinner near stay" },
-  { day: "Apr 11 (Sun)", city: "Nara day trip", morning: "JR to Nara (~45 min), deer park", afternoon: "Todai-ji Great Buddha Hall (7:30–17:30)", evening: "Back to Kyoto" },
-  { day: "Apr 12 (Mon)", city: "Kyoto", morning: "Kiyomizu-dera early (steep: baby carrier, not stroller)", afternoon: "Sannenzaka down to Yasaka Shrine, Maruyama Park", evening: "Pack, souvenirs" },
-  { day: "Apr 13 (Tue)", city: "Kyoto → Osaka → KIX", morning: "Check out by 11:00, train to Osaka Station, store bags (Crosta, till 20:00)", afternoon: "Osaka Castle park or Dotonbori, early dinner in Umeda", evening: "To Kansai airport by ~20:30 for the late-night flight: Nankai Rapi:t from Namba (~34 min) or Haruka from Osaka/Tennoji" }
+  { day: "Apr 3 (Sat) · Carrier",  city: "Tokyo", morning: "Land Haneda early, Keikyu to Shinagawa, leave bags at hotel", afternoon: "Rest; Maxell Aqua Park Shinagawa if everyone is awake", evening: "Check in 15:00, early dinner" },
+  { day: "Apr 4 (Sun) · Stroller",  city: "Tokyo", morning: "Senso-ji and Nakamise, Asakusa (before 9:00)", afternoon: "Sumida Park riverside (late blossoms), rest", evening: "Tokyo Skytree deck (open to 22:00, book online)" },
+  { day: "Apr 5 (Mon) · Carrier + stroller",  city: "Mt Fuji day trip", morning: "Fuji Excursion train from Shinjuku (~1h50). Backup: highway bus from Busta Shinjuku (~2h)", afternoon: "Kawaguchiko: Panoramic Ropeway, lake walk, Oishi Park. Skip Chureito (400 steps)", evening: "Back to Tokyo. Swap with Apr 6 if Fuji forecast is cloudy" },
+  { day: "Apr 6 (Tue) · Stroller",  city: "Tokyo", morning: "Shinjuku Gyoen garden (9:00–18:00)", afternoon: "Rest at hotel", evening: "Optional: Meiji Jingu / Harajuku, or stay in" },
+  { day: "Apr 7 (Wed) · Stroller",  city: "Tokyo", morning: "Tokyo Disneyland, weekday", afternoon: "Disneyland, parade", evening: "Leave before fireworks. Pack" },
+  { day: "Apr 8 (Thu) · Carrier",  city: "Tokyo → Kyoto", morning: "Nozomi Shinkansen from Shinagawa (~2h10), suitcases with us in a booked big-bag seat. Seat E (right side) for Mt Fuji views", afternoon: "Check in from 15:00", evening: "Nishiki Market, Kamo river walk" },
+  { day: "Apr 9 (Fri) · Carrier",  city: "Kyoto", morning: "Fushimi Inari before 9:00 (lower gate tunnels only)", afternoon: "Rest", evening: "Gion and Shirakawa canal walk" },
+  { day: "Apr 10 (Sat) · Carrier", city: "Kyoto", morning: "Arashiyama early: bamboo grove, Tenryu-ji", afternoon: "Togetsukyo bridge, riverside, rest. Option: Sagano Romantic Train (~25 min scenic ride)", evening: "Easy dinner near stay" },
+  { day: "Apr 11 (Sun) · Stroller", city: "Nara day trip", morning: "JR to Nara (~45 min), deer park", afternoon: "Todai-ji Great Buddha Hall (7:30–17:30)", evening: "Back to Kyoto" },
+  { day: "Apr 12 (Mon) · Carrier", city: "Kyoto", morning: "Kiyomizu-dera early (steep: baby carrier, not stroller)", afternoon: "Sannenzaka down to Yasaka Shrine, Maruyama Park", evening: "Pack, souvenirs" },
+  { day: "Apr 13 (Tue) · Stroller", city: "Kyoto → Osaka → KIX", morning: "Check out by 11:00, train to Osaka Station, store bags (Crosta, till 20:00)", afternoon: "Osaka Castle park or Dotonbori, early dinner in Umeda", evening: "To Kansai airport by ~20:30 for the late-night flight: Nankai Rapi:t from Namba (~34 min) or Haruka from Osaka/Tennoji" }
 ];
 
 // Candidates / options for comparison (02-options)
@@ -105,6 +105,7 @@ const BUDGET = [
 
 // Decisions & things to remember. level: "decision" | "tip" | "warning"
 const NOTES = [
+  { level: "tip", text: "Baby carrier or stroller: the day column shows which to take. Carrier for steps, steep lanes, crowds and travel days with suitcases (Fushimi Inari, Arashiyama, Kiyomizu-dera); stroller for flat parks and long days (Shinjuku Gyoen, Disneyland, Nara). A light quick-fold stroller helps, since trains and ropeways need it folded." },
   { level: "decision", text: "Decided 12 Dec: Fuji by train, Tokyo Disneyland on a weekday (7 Apr), suitcases carried on the Shinkansen, Osaka afternoon on 13 Apr before the flight." },
   { level: "tip", text: "Scenic options to pick on the day: Shinkansen seat E for Mt Fuji (~40–45 min out of Tokyo); Sagano Romantic Train in Arashiyama (new train from Mar 2027, ¥1,500 adult with seat, mostly closed Wednesdays); Randen tram cherry tunnel between Utano and Narutaki (¥250, may be over by 10 Apr); Nankai Rapi:t from Namba to Kansai airport." },
   { level: "decision", text: "Stay area: Tokyo = 3–8 Apr (5 nights), Kyoto = 8–13 Apr (5 nights, near Kyoto Station). Check-in/out dates fixed by user." },
