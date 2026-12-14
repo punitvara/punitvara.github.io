@@ -105,6 +105,8 @@ const BUDGET = [
 
 // Decisions & things to remember. level: "decision" | "tip" | "warning"
 const NOTES = [
+  { level: "tip", text: "Optional ideas (not decided): Arima Onsen half day with a private family bath rented by the hour, the best fit. About 1.5 to 2 h each way from Kyoto by train only (JR to Sannomiya, subway to Tanigami, Kobe Electric Railway; about ¥1,830 per adult). Public baths usually don't allow babies in diapers. Hilly town: carrier, not stroller." },
+  { level: "tip", text: "Optional ideas, poor fit: Minakami (Takaragawa Onsen, Tanigawadake Ropeway, Doai Station) needs a full day from Tokyo, a long bus ride on mountain roads, and Doai has 486 stairs. Beppu (Kannawa steam streets, steam-cooked lunch) is about 4.5 to 5 h each way from Kyoto, too far for this trip." },
   { level: "tip", text: "Food: each evening lists a veg pick, then a non-veg pick. Many broths, batters and sauces use fish stock (dashi), so vegetarians should ask every time. Show staff: Watashi wa bejitarian desu. Niku, sakana, dashi wa taberaremasen (I am vegetarian; I can't eat meat, fish or fish stock)." },
   { level: "tip", text: "Baby carrier or stroller: the day column shows which to take. Carrier for steps, steep lanes, crowds and travel days with suitcases (Fushimi Inari, Arashiyama, Kiyomizu-dera); stroller for flat parks and long days (Shinjuku Gyoen, Disneyland, Nara). A light quick-fold stroller helps, since trains and ropeways need it folded." },
   { level: "decision", text: "Decided 12 Dec: Fuji by train, Tokyo Disneyland on a weekday (7 Apr), suitcases carried on the Shinkansen, Osaka afternoon on 13 Apr before the flight." },
