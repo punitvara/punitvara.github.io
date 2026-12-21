@@ -77,14 +77,52 @@ h3 span{text-transform:none;letter-spacing:0;font-weight:600}
 @media (prefers-color-scheme:dark){.tip{background:#3b321c}.alt{background:#1c2f3d}.scenic{background:#1f3324}}
 footer{font-size:11px;color:var(--muted);padding:4px 16px 24px;text-align:center}
 .leaflet-container{font:inherit}
+
+.tabs{display:flex;gap:6px;margin-top:8px}
+.tabs button{flex:1;border:0;border-radius:999px;padding:6px 0;font:600 13px/1 inherit;background:rgba(255,255,255,.15);color:#fff}
+.tabs button.on{background:#fff;color:var(--indigo)}
+.view{display:none}.view.on{display:block}
+.deck.view.on{display:flex}
+.top{display:flex;align-items:flex-start;gap:10px;margin:10px 0 2px}
+.leavebox{flex:0 0 auto;background:var(--bg);border-radius:14px;padding:6px 12px;text-align:right}
+.leavebox small{display:block;font:700 10px/1 inherit;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.leavebox b{font-size:24px;line-height:1.1}
+.meters{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.meter{background:var(--bg);border-radius:12px;padding:6px 8px}
+.meter small{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.meter b{font-size:12px}
+.bar{height:4px;border-radius:4px;background:var(--line);margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sky)}
+.k-travel{--kc:#4a7fd4}.k-sight{--kc:#e0483e}.k-food{--kc:#4f9a5d}.k-rest{--kc:#d3a13a}.k-stay{--kc:#8e5fb3}
+.stop .kt{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--kc);flex:0 0 auto}
+.stop details{border-left-color:var(--kc,var(--sakura))}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted);margin:2px 0 4px}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--kc);margin-right:4px}
+.board{display:flex;gap:10px;overflow-x:auto;padding:12px;scroll-snap-type:x proximity}
+.col{flex:0 0 72vw;max-width:300px;scroll-snap-align:start}
+.col h4{margin:0 0 2px;font-size:14px}
+.col .sub{font-size:12px;color:var(--muted);margin-bottom:8px}
+.col .sub b{color:var(--ink)}
+.bcard{background:var(--card);border-radius:12px;border-left:4px solid var(--kc);padding:7px 10px;margin-bottom:8px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.bcard small{display:block;font-size:11px;color:var(--muted)}
+.bcard b{font-size:14px}
+.bleg{font-size:11px;color:var(--muted);margin:-4px 0 6px 8px}
+.col button{border:0;background:none;color:var(--sky);font:600 12px/1 inherit;padding:0}
+#bigmap{height:62vh;margin:12px;border-radius:16px;overflow:hidden;background:var(--line)}
+.maplist{margin:0 12px 16px;background:var(--card);border-radius:16px;padding:10px 14px}
+.maplist h4{margin:0 0 6px}
+.maplist ol{margin:0;padding-left:20px;font-size:14px}
 </style>
 </head>
 <body>
 <header>
   <div class="row"><h1>🌸 Japan day cards</h1><a href="dashboard.html">Dashboard ›</a></div>
+  <div class="tabs" id="tabs"><button data-v="deck" class="on">Day card</button><button data-v="mapv">Map</button><button data-v="board">Board</button></div>
   <div class="dots" id="dots"></div>
 </header>
-<main class="deck" id="deck"></main>
+<main class="deck view on" id="deck"></main>
+<section class="view" id="mapv"><div id="bigmap"></div><div class="maplist" id="maplist"></div></section>
+<section class="view board" id="board"></section>
 <footer>Swipe for the next day. Tap a stop for details. Ticket ticks are saved on this phone only. Times are a guide; check trains on the day.<br>Photos from Wikimedia Commons, credited on each card. Maps © OpenStreetMap contributors.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -94,138 +132,138 @@ const T = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 // Each stop: t = time shown, at = HH:MM used for "Next up", n = name, go = details, map = Google Maps search,
 // ll = [lat,lng] for the route map, leg = [how, minutes] to reach this stop from the one before.
 const CARDS = [
- { d:"2027-04-02", date:"Fri 2 Apr", city:"Bengaluru → Singapore → Tokyo", title:"Fly to Japan", photo:null,
+ { d:"2027-04-02", m:[2,1,1], date:"Fri 2 Apr", city:"Bengaluru → Singapore → Tokyo", title:"Fly to Japan", photo:null,
    bring:["Passports","Visa notices on phone, with data","Printed e-tickets","Baby bag in cabin"],
    stops:[
-    {t:"8:30", at:"08:30", n:"Airport check-in", go:"Be there 3 h before the late-morning flight. Ask about the bassinet at the desk."},
-    {t:"Evening", n:"Singapore Changi", go:"Change terminals; allow time with the stroller."},
-    {t:"Night", n:"Overnight flight to Haneda", go:"Sleep when the baby sleeps."}],
+    {t:"8:30", at:"08:30", n:"Airport check-in", k:"travel", go:"Be there 3 h before the late-morning flight. Ask about the bassinet at the desk."},
+    {t:"Evening", n:"Singapore Changi", k:"travel", go:"Change terminals; allow time with the stroller."},
+    {t:"Night", n:"Overnight flight to Haneda", k:"travel", go:"Sleep when the baby sleeps."}],
    food:{veg:"Changi food courts in the layover", non:"Same, plenty of choice"},
    tip:"Keep the baby's milk, diapers and a change of clothes in the cabin bag.", tickets:[] },
- { d:"2027-04-03", date:"Sat 3 Apr", city:"Tokyo", title:"Arrive and rest",
+ { d:"2027-04-03", m:[1,1,1], date:"Sat 3 Apr", city:"Tokyo", title:"Arrive and rest",
    photo:{p:"0/0d/Tokyo-International-Airport_T3_Departure-lobby.jpg", by:"MaedaAkihiko", lic:"CC BY-SA 4.0"},
    bring:["Carrier","Visit Japan Web QR codes","IC cards (Suica or PASMO)"],
    stops:[
-    {t:"06:45", at:"06:45", n:"Land at Haneda Terminal 3", go:"Immigration and customs with the QR codes.", map:"Haneda Airport Terminal 3", ll:[35.5442,139.7685]},
-    {t:"9:00", at:"09:00", n:"Shinagawa, leave bags", go:"Keikyu line, direct, about 15 min. Bags stay at the hotel until check-in.", map:"Shinagawa Station", ll:[35.6285,139.7387], leg:["Keikyu",15]},
-    {t:"15:00", at:"15:00", n:"Check in, nap in turns", go:"Short walk if everyone is awake."},
-    {t:"Evening", at:"18:00", n:"Early dinner nearby", go:"Stay close to the hotel."}],
+    {t:"06:45", at:"06:45", n:"Land at Haneda Terminal 3", k:"travel", go:"Immigration and customs with the QR codes.", map:"Haneda Airport Terminal 3", ll:[35.5442,139.7685]},
+    {t:"9:00", at:"09:00", n:"Shinagawa, leave bags", k:"stay", go:"Keikyu line, direct, about 15 min. Bags stay at the hotel until check-in.", map:"Shinagawa Station", ll:[35.6285,139.7387], leg:["Keikyu",15]},
+    {t:"15:00", at:"15:00", n:"Check in, nap in turns", k:"stay", go:"Short walk if everyone is awake."},
+    {t:"Evening", at:"18:00", n:"Early dinner nearby", k:"food", go:"Stay close to the hotel."}],
    food:{veg:"Konbini onigiri (umeboshi plum or kombu), fruit, sweet buns", non:"Conveyor-belt sushi"},
    tip:"Load the IC cards at the airport station; physical cards are easiest.",
    backup:"Maxell Aqua Park aquarium, right by Shinagawa Station.", tickets:[] },
- { d:"2027-04-04", date:"Sun 4 Apr", city:"Tokyo", title:"Asakusa and Skytree",
+ { d:"2027-04-04", m:[2,3,2], date:"Sun 4 Apr", city:"Tokyo", title:"Asakusa and Skytree",
    photo:{p:"4/47/Senso-ji_Kaminarimon_201503b.jpg", by:"Tak1701d", lic:"CC BY-SA 3.0"},
    bring:["Stroller","Carrier for Nakamise lane"],
    stops:[
-    {t:"8:30", at:"08:30", n:"Senso-ji and Nakamise street", go:"Keikyu / Toei Asakusa Line, direct from Shinagawa to Asakusa.", map:"Senso-ji, Asakusa", ll:[35.7148,139.7967], leg:["Asakusa Line",25]},
-    {t:"10:30", at:"10:30", n:"Sumida Park by the river", go:"Late blossoms.", map:"Sumida Park, Asakusa", ll:[35.7120,139.8020], leg:["Walk",5]},
-    {t:"Afternoon", at:"12:30", n:"Rest", go:"Back to the hotel or a cafe."},
-    {t:"18:00", at:"18:00", n:"Tokyo Skytree deck", go:"Tobu Skytree Line from Asakusa, 1 stop, or Asakusa Line to Oshiage. Home: Oshiage → Shinagawa direct.", map:"Tokyo Skytree", ll:[35.7101,139.8107], leg:["Asakusa Line",30]}],
+    {t:"8:30", at:"08:30", n:"Senso-ji and Nakamise street", k:"sight", go:"Keikyu / Toei Asakusa Line, direct from Shinagawa to Asakusa.", map:"Senso-ji, Asakusa", ll:[35.7148,139.7967], leg:["Asakusa Line",25]},
+    {t:"10:30", at:"10:30", n:"Sumida Park by the river", k:"sight", go:"Late blossoms.", map:"Sumida Park, Asakusa", ll:[35.7120,139.8020], leg:["Walk",5]},
+    {t:"Afternoon", at:"12:30", n:"Rest", k:"rest", go:"Back to the hotel or a cafe."},
+    {t:"18:00", at:"18:00", n:"Tokyo Skytree deck", k:"sight", go:"Tobu Skytree Line from Asakusa, 1 stop, or Asakusa Line to Oshiage. Home: Oshiage → Shinagawa direct.", map:"Tokyo Skytree", ll:[35.7101,139.8107], leg:["Asakusa Line",30]}],
    food:{veg:"Ningyo-yaki bean cakes, age-manju, melon pan", non:"Tempura rice bowl (tendon) or eel"},
    tip:"Go to Senso-ji before 9:00 for fewer people.",
    backup:"Rain: Skytree and the Solamachi mall under it.",
    tickets:[{id:"skytree", l:"Skytree deck", s:"Book online"}] },
- { d:"2027-04-05", date:"Mon 5 Apr", city:"Mt Fuji, Lake Kawaguchiko", title:"Fuji day",
+ { d:"2027-04-05", m:[3,2,2], date:"Mon 5 Apr", city:"Mt Fuji, Lake Kawaguchiko", title:"Fuji day",
    photo:{p:"9/95/Lake_Kawaguchiko_Sakura_Mount_Fuji_3.JPG", by:"Midori", lic:"CC BY 3.0"},
    bring:["Carrier + stroller","Warm layer for the lake"],
    stops:[
-    {t:"Early", at:"07:15", n:"Shinjuku Station", go:"JR Yamanote Line from Shinagawa.", map:"Shinjuku Station", ll:[35.6896,139.7006], leg:["JR Yamanote",20]},
-    {t:"Morning", at:"10:00", n:"Kawaguchiko Station", go:"Fuji Excursion train, reserved seats.", map:"Kawaguchiko Station", ll:[35.4985,138.7686], leg:["Fuji Excursion",112]},
-    {t:"Late morning", at:"10:30", n:"Panoramic Ropeway, lake walk", go:"3 min ride up for the Fuji view.", map:"Mt. Fuji Panoramic Ropeway", ll:[35.5033,138.7713], leg:["Walk",15]},
-    {t:"Afternoon", at:"13:30", n:"Oishi Park", go:"Red Line sightseeing bus along the lake (flat road). Then the train back to Tokyo.", map:"Oishi Park, Fujikawaguchiko", ll:[35.5223,138.7468], leg:["Red Line bus",25]}],
+    {t:"Early", at:"07:15", n:"Shinjuku Station", k:"travel", go:"JR Yamanote Line from Shinagawa.", map:"Shinjuku Station", ll:[35.6896,139.7006], leg:["JR Yamanote",20]},
+    {t:"Morning", at:"10:00", n:"Kawaguchiko Station", k:"travel", go:"Fuji Excursion train, reserved seats.", map:"Kawaguchiko Station", ll:[35.4985,138.7686], leg:["Fuji Excursion",112]},
+    {t:"Late morning", at:"10:30", n:"Panoramic Ropeway, lake walk", k:"sight", go:"3 min ride up for the Fuji view.", map:"Mt. Fuji Panoramic Ropeway", ll:[35.5033,138.7713], leg:["Walk",15]},
+    {t:"Afternoon", at:"13:30", n:"Oishi Park", k:"sight", go:"Red Line sightseeing bus along the lake (flat road). Then the train back to Tokyo.", map:"Oishi Park, Fujikawaguchiko", ll:[35.5223,138.7468], leg:["Red Line bus",25]}],
    food:{veg:"Hoto miso noodles with pumpkin; ask for no meat or dashi", non:"Hoto with pork, or Yoshida udon"},
    tip:"Check the Fuji forecast the night before. If cloudy, swap with 6 Apr.",
    backup:"Train sold out: highway bus from Busta Shinjuku (~2 h, mostly expressway).",
    tickets:[{id:"fuji", l:"Fuji Excursion", s:"Sale 5 Mar, 10:00 JST"}] },
- { d:"2027-04-06", date:"Tue 6 Apr", city:"Tokyo · Toyosu", title:"teamLab Planets",
+ { d:"2027-04-06", m:[2,2,1], date:"Tue 6 Apr", city:"Tokyo · Toyosu", title:"teamLab Planets",
    photo:{p:"0/0e/Teamlab_toyosu.jpg", by:"Syced", lic:"CC0"},
    bring:["Carrier (no strollers inside)","Roll-up trousers or shorts","Baby's spare clothes"],
    stops:[
-    {t:"9:00", at:"09:00", n:"teamLab Planets, 2–3 h", go:"JR to Shimbashi, Yurikamome to Shin-Toyosu, Exit 1A, 3 min walk. Barefoot; some water is knee-deep on adults. Free lockers.", map:"teamLab Planets TOKYO", ll:[35.6491,139.7898], leg:["JR + Yurikamome",40]},
-    {t:"12:00", at:"12:00", n:"Lunch next door", go:"Vegan Ramen UZU right outside, or sushi at Toyosu Market.", map:"Toyosu Market", ll:[35.6452,139.7840], leg:["Walk",5]},
-    {t:"13:30", at:"13:30", n:"Back to the hotel, rest", go:"", leg:["Yurikamome + JR",40]},
-    {t:"Evening", at:"18:00", n:"Optional: Harajuku, or stay in", go:""}],
+    {t:"9:00", at:"09:00", n:"teamLab Planets, 2–3 h", k:"sight", go:"JR to Shimbashi, Yurikamome to Shin-Toyosu, Exit 1A, 3 min walk. Barefoot; some water is knee-deep on adults. Free lockers.", map:"teamLab Planets TOKYO", ll:[35.6491,139.7898], leg:["JR + Yurikamome",40]},
+    {t:"12:00", at:"12:00", n:"Lunch next door", k:"food", go:"Vegan Ramen UZU right outside, or sushi at Toyosu Market.", map:"Toyosu Market", ll:[35.6452,139.7840], leg:["Walk",5]},
+    {t:"13:30", at:"13:30", n:"Back to the hotel, rest", k:"rest", go:"", leg:["Yurikamome + JR",40]},
+    {t:"Evening", at:"18:00", n:"Optional: Harajuku, or stay in", k:"rest", go:""}],
    food:{veg:"Vegan Ramen UZU right outside (needs that day's teamLab ticket)", non:"Fresh sushi at Toyosu Market, ~5 min walk"},
    tip:"Strollers stay in a storage area outside. Front carrier is allowed inside.",
    backup:"Indoors, so rain is fine. If Fuji moves to today, teamLab moves to 5 Apr.",
    tickets:[{id:"teamlab", l:"teamLab Planets", s:"Timed slot, book early Mar"}] },
- { d:"2027-04-07", date:"Wed 7 Apr", city:"Tokyo · Maihama", title:"Tokyo Disneyland",
+ { d:"2027-04-07", m:[3,3,3], date:"Wed 7 Apr", city:"Tokyo · Maihama", title:"Tokyo Disneyland",
    photo:{p:"9/90/Cinderella_Castle%2C_Tokyo_Disneyland_%289409959984%29.jpg", by:"Rob Young", lic:"CC BY 2.0", f:"Cinderella_Castle,_Tokyo_Disneyland_(9409959984).jpg"},
    bring:["Stroller","Rain poncho"],
    stops:[
-    {t:"8:00", at:"08:00", n:"Maihama Station", go:"JR to Tokyo, then JR Keiyo Line. Keiyo platforms are a long walk inside Tokyo Station; use lifts.", map:"Maihama Station", ll:[35.6365,139.8833], leg:["JR + Keiyo",35]},
-    {t:"Opening", at:"08:45", n:"Tokyo Disneyland", go:"Short walk from Maihama South Exit.", map:"Tokyo Disneyland", ll:[35.6329,139.8804], leg:["Walk",5]},
-    {t:"Afternoon", at:"14:00", n:"Parade", go:"Park the stroller outside rides."},
-    {t:"Evening", at:"18:30", n:"Leave before fireworks, pack", go:"Suitcases go on the train tomorrow.", leg:["Keiyo + JR",35]}],
+    {t:"8:00", at:"08:00", n:"Maihama Station", k:"travel", go:"JR to Tokyo, then JR Keiyo Line. Keiyo platforms are a long walk inside Tokyo Station; use lifts.", map:"Maihama Station", ll:[35.6365,139.8833], leg:["JR + Keiyo",35]},
+    {t:"Opening", at:"08:45", n:"Tokyo Disneyland", k:"sight", go:"Short walk from Maihama South Exit.", map:"Tokyo Disneyland", ll:[35.6329,139.8804], leg:["Walk",5]},
+    {t:"Afternoon", at:"14:00", n:"Parade", k:"sight", go:"Park the stroller outside rides."},
+    {t:"Evening", at:"18:30", n:"Leave before fireworks, pack", k:"rest", go:"Suitcases go on the train tomorrow.", leg:["Keiyo + JR",35]}],
    food:{veg:"Churros, flavoured popcorn", non:"Smoked turkey leg"},
    tip:"Weekday on purpose: no Disney on a weekend.",
    backup:"Rain: the park stays open; pick indoor rides.",
    tickets:[{id:"disney", l:"Disneyland 1-day", s:"Sale 7 Feb, 14:00 JST"}] },
- { d:"2027-04-08", date:"Thu 8 Apr", city:"Tokyo → Kyoto", title:"Bullet train to Kyoto",
+ { d:"2027-04-08", m:[2,2,1], date:"Thu 8 Apr", city:"Tokyo → Kyoto", title:"Bullet train to Kyoto",
    photo:{p:"c/cd/Nishiki_market_Kyoto_hdsr_2019_06_02_9999_31.jpg", by:"Hyppolyte de Saint-Rambert", lic:"CC BY-SA 4.0"},
    bring:["Carrier","Passports"],
    stops:[
-    {t:"Morning", at:"10:00", n:"Shinagawa, board the Nozomi", go:"Suitcases in the booked big-bag seat. Seat E (right side) for Mt Fuji.", map:"Shinagawa Station", ll:[35.6285,139.7387]},
-    {t:"Midday", at:"12:15", n:"Kyoto Station", go:"Fuji shows ~40–45 min out of Tokyo, between Shin-Fuji and Shizuoka.", map:"Kyoto Station", ll:[34.9858,135.7588], leg:["Nozomi",130]},
-    {t:"12:45", at:"12:45", n:"Shijo, check in from 15:00", go:"Karasuma Line, 2 stops.", map:"Shijo Station, Kyoto", ll:[35.0037,135.7596], leg:["Subway",4]},
-    {t:"16:30", at:"16:30", n:"Nishiki Market, Kamo river walk", go:"Many stalls close around 17:00–18:00.", map:"Nishiki Market, Kyoto", ll:[35.0050,135.7649], leg:["Walk",8]}],
+    {t:"Morning", at:"10:00", n:"Shinagawa, board the Nozomi", k:"travel", go:"Suitcases in the booked big-bag seat. Seat E (right side) for Mt Fuji.", map:"Shinagawa Station", ll:[35.6285,139.7387]},
+    {t:"Midday", at:"12:15", n:"Kyoto Station", k:"travel", go:"Fuji shows ~40–45 min out of Tokyo, between Shin-Fuji and Shizuoka.", map:"Kyoto Station", ll:[34.9858,135.7588], leg:["Nozomi",130]},
+    {t:"12:45", at:"12:45", n:"Shijo, check in from 15:00", k:"stay", go:"Karasuma Line, 2 stops.", map:"Shijo Station, Kyoto", ll:[35.0037,135.7596], leg:["Subway",4]},
+    {t:"16:30", at:"16:30", n:"Nishiki Market, Kamo river walk", k:"food", go:"Many stalls close around 17:00–18:00.", map:"Nishiki Market, Kyoto", ll:[35.0050,135.7649], leg:["Walk",8]}],
    food:{veg:"Station bento (inari or veg); Nishiki soy-milk doughnuts, yuba, matcha sweets", non:"Beef bento; Nishiki seafood skewers"},
    tip:"Window seat E (right side) for the Fuji view.",
    backup:"Tired: skip Nishiki, just the river walk.", scenic:"Seat E for the Fuji view.",
    tickets:[{id:"shinkansen", l:"Shinkansen + big-bag seat", s:"Book ~8 Mar"}] },
- { d:"2027-04-09", date:"Fri 9 Apr", city:"Kyoto", title:"Fushimi Inari and Gion",
+ { d:"2027-04-09", m:[2,3,2], date:"Fri 9 Apr", city:"Kyoto", title:"Fushimi Inari and Gion",
    photo:{p:"3/38/Fushimi_Inari_Senbon_Torii.jpg", by:"Yanajin33", lic:"CC BY-SA 3.0"},
    bring:["Carrier (stone steps)"],
    stops:[
-    {t:"7:30", at:"07:30", n:"Fushimi Inari, lower gate tunnels", go:"Subway to Kyoto, JR Nara Line to Inari. Shrine is right outside. No need to climb the mountain.", map:"Fushimi Inari Taisha", ll:[34.9671,135.7727], leg:["Subway + JR",15]},
-    {t:"Late morning", at:"10:30", n:"Back to rest", go:"", leg:["JR + subway",15]},
-    {t:"17:00", at:"17:00", n:"Gion and Shirakawa canal", go:"Hankyu, Karasuma → Kyoto-kawaramachi (1 stop), then walk.", map:"Shirakawa Lane, Gion", ll:[35.0057,135.7748], leg:["Hankyu + walk",15]}],
+    {t:"7:30", at:"07:30", n:"Fushimi Inari, lower gate tunnels", k:"sight", go:"Subway to Kyoto, JR Nara Line to Inari. Shrine is right outside. No need to climb the mountain.", map:"Fushimi Inari Taisha", ll:[34.9671,135.7727], leg:["Subway + JR",15]},
+    {t:"Late morning", at:"10:30", n:"Back to rest", k:"rest", go:"", leg:["JR + subway",15]},
+    {t:"17:00", at:"17:00", n:"Gion and Shirakawa canal", k:"sight", go:"Hankyu, Karasuma → Kyoto-kawaramachi (1 stop), then walk.", map:"Shirakawa Lane, Gion", ll:[35.0057,135.7748], leg:["Hankyu + walk",15]}],
    food:{veg:"Inari sushi, kitsune udon (ask about dashi)", non:"Yakitori"},
    tip:"Go before 9:00; the tunnels fill up fast.",
    backup:"Rain: covered Nishiki and Teramachi shopping arcades.", tickets:[] },
- { d:"2027-04-10", date:"Sat 10 Apr", city:"Kyoto", title:"Arashiyama",
+ { d:"2027-04-10", m:[2,3,2], date:"Sat 10 Apr", city:"Kyoto", title:"Arashiyama",
    photo:{p:"c/c5/Arashiyama_Bamboo_Grove.jpg", by:"Mitchwandrew", lic:"CC BY 4.0"},
    bring:["Carrier (weekend crowds)"],
    stops:[
-    {t:"8:00", at:"08:00", n:"Saga-Arashiyama Station", go:"Subway to Kyoto, then JR Sagano Line.", map:"Saga-Arashiyama Station", ll:[35.0181,135.6815], leg:["Subway + JR",25]},
-    {t:"8:45", at:"08:45", n:"Bamboo grove", go:"Be there before 9:00.", map:"Arashiyama Bamboo Grove", ll:[35.0170,135.6713], leg:["Walk",10]},
-    {t:"11:30", at:"11:30", n:"Tenryu-ji garden, Shigetsu lunch", go:"Temple vegetarian lunch inside Tenryu-ji (book ahead).", map:"Tenryu-ji", ll:[35.0158,135.6737], leg:["Walk",5]},
-    {t:"Afternoon", at:"13:30", n:"Togetsukyo bridge, river, rest", go:"", map:"Togetsukyo Bridge", ll:[35.0129,135.6778], leg:["Walk",10]}],
+    {t:"8:00", at:"08:00", n:"Saga-Arashiyama Station", k:"travel", go:"Subway to Kyoto, then JR Sagano Line.", map:"Saga-Arashiyama Station", ll:[35.0181,135.6815], leg:["Subway + JR",25]},
+    {t:"8:45", at:"08:45", n:"Bamboo grove", k:"sight", go:"Be there before 9:00.", map:"Arashiyama Bamboo Grove", ll:[35.0170,135.6713], leg:["Walk",10]},
+    {t:"11:30", at:"11:30", n:"Tenryu-ji garden, Shigetsu lunch", k:"food", go:"Temple vegetarian lunch inside Tenryu-ji (book ahead).", map:"Tenryu-ji", ll:[35.0158,135.6737], leg:["Walk",5]},
+    {t:"Afternoon", at:"13:30", n:"Togetsukyo bridge, river, rest", k:"sight", go:"", map:"Togetsukyo Bridge", ll:[35.0129,135.6778], leg:["Walk",10]}],
    food:{veg:"Shojin ryori temple meal at Shigetsu, or yudofu and matcha soft serve", non:"Saba (mackerel) sushi"},
    tip:"Weekends get very busy. Be at the grove before 9:00.",
    backup:"Rain: Tenryu-ji and riverside cafes, or Nishiki Market.",
    scenic:"Sagano Romantic Train, 25 min along the gorge; ride one way, JR back. Randen tram cherry tunnel (Utano–Narutaki), may be ending.",
    tickets:[{id:"shigetsu", l:"Shigetsu lunch", s:"Book 2+ days ahead"},{id:"sagano", l:"Sagano train", s:"Optional, ~11 Mar"}] },
- { d:"2027-04-11", date:"Sun 11 Apr", city:"Nara", title:"Deer and the Great Buddha",
+ { d:"2027-04-11", m:[2,3,2], date:"Sun 11 Apr", city:"Nara", title:"Deer and the Great Buddha",
    photo:{p:"3/33/Nara_deer_lounging_at_Todaiji.jpg", by:"Photos of Japan", lic:"CC0"},
    bring:["Stroller","Carrier near the deer"],
    stops:[
-    {t:"9:00", at:"09:00", n:"Kintetsu-Nara Station", go:"Subway to Kyoto, then Kintetsu: limited express ~35 min (reserved, ¥1,280) or express ~50 min (¥760).", map:"Kintetsu-Nara Station", ll:[34.6845,135.8274], leg:["Subway + Kintetsu",45]},
-    {t:"10:00", at:"10:00", n:"Nara Park deer", go:"Keep the baby in the carrier here.", map:"Nara Park", ll:[34.6851,135.8430], leg:["Walk",8]},
-    {t:"11:00", at:"11:00", n:"Todai-ji Great Buddha Hall", go:"7:30–17:30.", map:"Todai-ji", ll:[34.6890,135.8398], leg:["Walk",12]},
-    {t:"Afternoon", at:"13:30", n:"Back to Kyoto, rest", go:"", leg:["Kintetsu + subway",50]}],
+    {t:"9:00", at:"09:00", n:"Kintetsu-Nara Station", k:"travel", go:"Subway to Kyoto, then Kintetsu: limited express ~35 min (reserved, ¥1,280) or express ~50 min (¥760).", map:"Kintetsu-Nara Station", ll:[34.6845,135.8274], leg:["Subway + Kintetsu",45]},
+    {t:"10:00", at:"10:00", n:"Nara Park deer", k:"sight", go:"Keep the baby in the carrier here.", map:"Nara Park", ll:[34.6851,135.8430], leg:["Walk",8]},
+    {t:"11:00", at:"11:00", n:"Todai-ji Great Buddha Hall", k:"sight", go:"7:30–17:30.", map:"Todai-ji", ll:[34.6890,135.8398], leg:["Walk",12]},
+    {t:"Afternoon", at:"13:30", n:"Back to Kyoto, rest", k:"rest", go:"", leg:["Kintetsu + subway",50]}],
    food:{veg:"Warabi mochi and kuzu sweets", non:"Kakinoha-zushi (sushi in persimmon leaf)"},
    tip:"Deer nudge for crackers; keep the baby in the carrier there.",
    backup:"Rain: the Great Buddha Hall is indoors.", tickets:[] },
- { d:"2027-04-12", date:"Mon 12 Apr", city:"Kyoto", title:"Kiyomizu-dera and Higashiyama",
+ { d:"2027-04-12", m:[3,3,3], date:"Mon 12 Apr", city:"Kyoto", title:"Kiyomizu-dera and Higashiyama",
    photo:{p:"5/59/Kiyomizu-dera.jpg", by:"kazuh", lic:"CC BY 2.0"},
    bring:["Carrier (steep lanes and steps)"],
    stops:[
-    {t:"7:30", at:"07:30", n:"Kiyomizu-dera", go:"Short taxi ride; avoids the crowded hill bus. Opens 6:00.", map:"Kiyomizu-dera", ll:[34.9949,135.7850], leg:["Taxi",15]},
-    {t:"9:30", at:"09:30", n:"Sannenzaka and Ninenzaka", go:"Take it slowly; anyone tired can wait at a cafe.", map:"Sannenzaka", ll:[34.9966,135.7809], leg:["Walk",10]},
-    {t:"10:30", at:"10:30", n:"Yasaka Shrine, Maruyama Park", go:"Then home: walk to Kyoto-kawaramachi, Hankyu 1 stop.", map:"Maruyama Park", ll:[35.0035,135.7806], leg:["Walk",15]},
-    {t:"Evening", at:"18:00", n:"Pack, souvenirs", go:""}],
+    {t:"7:30", at:"07:30", n:"Kiyomizu-dera", k:"sight", go:"Short taxi ride; avoids the crowded hill bus. Opens 6:00.", map:"Kiyomizu-dera", ll:[34.9949,135.7850], leg:["Taxi",15]},
+    {t:"9:30", at:"09:30", n:"Sannenzaka and Ninenzaka", k:"sight", go:"Take it slowly; anyone tired can wait at a cafe.", map:"Sannenzaka", ll:[34.9966,135.7809], leg:["Walk",10]},
+    {t:"10:30", at:"10:30", n:"Yasaka Shrine, Maruyama Park", k:"sight", go:"Then home: walk to Kyoto-kawaramachi, Hankyu 1 stop.", map:"Maruyama Park", ll:[35.0035,135.7806], leg:["Walk",15]},
+    {t:"Evening", at:"18:00", n:"Pack, souvenirs", k:"stay", go:""}],
    food:{veg:"Yudofu, yatsuhashi sweets, matcha parfait", non:"Nishin soba (herring soba)"},
    tip:"Carrier, not stroller, today.",
    backup:"Rain: covered Teramachi and Nishiki arcades, or rest.", tickets:[] },
- { d:"2027-04-13", date:"Tue 13 Apr", city:"Kyoto → Osaka → Kansai airport", title:"Osaka, then fly home",
+ { d:"2027-04-13", m:[3,2,2], date:"Tue 13 Apr", city:"Kyoto → Osaka → Kansai airport", title:"Osaka, then fly home",
    photo:{p:"b/b0/Osaka-Castle-cherry-blossom-2018-Luka-Peternel.jpg", by:"Luka Peternel", lic:"CC BY-SA 4.0"},
    bring:["Passports","Stroller (carrier for Dotonbori)"],
    stops:[
-    {t:"11:00", at:"11:00", n:"Osaka Station, store bags", go:"Check out, subway to Kyoto, JR Special Rapid to Osaka. Bags at Crosta Osaka (till 20:00).", map:"Osaka Station", ll:[34.7025,135.4959], leg:["Subway + JR",35]},
-    {t:"13:00", at:"13:00", n:"Osaka Castle park", go:"JR Loop Line to Osakajokoen. Or Dotonbori instead.", map:"Osaka Castle", ll:[34.6873,135.5262], leg:["JR Loop",15]},
-    {t:"17:30", at:"17:30", n:"Early dinner in Umeda, pick up bags", go:"", map:"Osaka Station", leg:["JR Loop",15]},
-    {t:"19:30", at:"19:30", n:"Kansai airport", go:"Haruka from Osaka Station, or JR Kansai Airport Rapid (~65 min, front 4 cars). Be there by ~20:30.", map:"Kansai International Airport", ll:[34.4320,135.2304], leg:["Haruka",50]}],
+    {t:"11:00", at:"11:00", n:"Osaka Station, store bags", k:"travel", go:"Check out, subway to Kyoto, JR Special Rapid to Osaka. Bags at Crosta Osaka (till 20:00).", map:"Osaka Station", ll:[34.7025,135.4959], leg:["Subway + JR",35]},
+    {t:"13:00", at:"13:00", n:"Osaka Castle park", k:"sight", go:"JR Loop Line to Osakajokoen. Or Dotonbori instead.", map:"Osaka Castle", ll:[34.6873,135.5262], leg:["JR Loop",15]},
+    {t:"17:30", at:"17:30", n:"Early dinner in Umeda, pick up bags", k:"food", go:"", map:"Osaka Station", leg:["JR Loop",15]},
+    {t:"19:30", at:"19:30", n:"Kansai airport", k:"travel", go:"Haruka from Osaka Station, or JR Kansai Airport Rapid (~65 min, front 4 cars). Be there by ~20:30.", map:"Kansai International Airport", ll:[34.4320,135.2304], leg:["Haruka",50]}],
    food:{veg:"Okonomiyaki without meat or seafood (no bonito flakes)", non:"Takoyaki and kushikatsu"},
    tip:"Late-night flight: rest in the afternoon if anyone is tired.",
    backup:"Easier: stay in Kyoto, Haruka direct from Kyoto Station (~75–85 min).",
@@ -243,6 +281,9 @@ const qs = new URLSearchParams(location.search).get("now");
 const jst = qs ? qs.replace("T"," ") : new Date().toLocaleString("sv-SE",{timeZone:"Asia/Tokyo"});
 const today = jst.slice(0,10), nowMin = toMin(jst.slice(11,16));
 
+function leaveOf(c){ const f = c.stops.find(s => s.at); if(!f) return null;
+  return f.leg ? ["Leave by", fromMin(toMin(f.at) - f.leg[1] - 10)] : ["Start", f.at]; }
+function meterHtml(l,v,w){ return `<div class="meter"><small>${l}</small><b>${w[v-1]}</b><div class="bar"><i style="width:${v*33.3}%"></i></div></div>`; }
 const deck = document.getElementById("deck"), dots = document.getElementById("dots");
 CARDS.forEach((c,i) => {
   const ph = c.photo
@@ -255,7 +296,7 @@ CARDS.forEach((c,i) => {
     if (s.leg) { total += s.leg[1]; h += `<li class="leg"><span>🚃 ${esc(s.leg[0])} · ${mins(s.leg[1])}</span></li>`; }
     const n = s.ll ? `<span class="n">${++pinNo}</span>` : `<span class="n np">·</span>`;
     const more = (s.go ? `<div class="go">${esc(s.go)}</div>` : "") + (s.map ? `<a class="mapbtn" href="${M(s.map)}" target="_blank" rel="noopener">📍 Directions</a>` : "");
-    h += `<li class="stop"><details><summary>${n}<span class="tm">${esc(s.t)}</span><span class="nm">${esc(s.n)}</span>${more?'<span class="chev">›</span>':''}</summary>${more}</details></li>`;
+    h += `<li class="stop k-${s.k||"sight"}"><details><summary>${n}<span class="tm">${esc(s.t)}</span><span class="nm">${esc(s.n)}</span>${more?'<span class="chev">›</span>':''}</summary>${more}</details></li>`;
     return h;
   }).join("");
   // Next up: only on today's card during the trip.
@@ -269,17 +310,20 @@ CARDS.forEach((c,i) => {
         ${leave?`<span class="leave">Leave by ${leave}</span> `:""}${nx.map?`<a class="mapbtn map" href="${M(nx.map)}" target="_blank" rel="noopener">📍 Directions</a>`:""}</div>`;
     } else next = `<div class="next"><div class="lbl">Next up</div><div class="what">Done for today. Rest well.</div></div>`;
   }
+  const lv = leaveOf(c);
+  const top = `<div class="top">${lv?`<div class="leavebox"><small>${lv[0]}</small><b>${lv[1]}</b></div>`:""}<div class="meters">${meterHtml("Energy",c.m[0],["Easy","Moderate","Tiring"])}${meterHtml("Crowds",c.m[1],["Calm","Busy","Very busy"])}${meterHtml("Walking",c.m[2],["Little","Some","A lot"])}</div></div>`;
   const tickets = c.tickets.length ? `<div class="tickets">${c.tickets.map(t=>`<label class="ticket" data-k="bk-${t.id}"><input type="checkbox"><div><b>🎟️ ${esc(t.l)}</b>${esc(t.s)}</div></label>`).join("")}</div>` : "";
   const hasMap = c.stops.some(s => s.ll);
   const el = document.createElement("article");
   el.className = "card"; el.id = "d" + c.d.slice(5).replace("-","");
   el.innerHTML = `<div class="photo">${ph}<div class="over"><div class="date">${esc(c.date)}</div><h2>${esc(c.title)}</h2><div class="city">${esc(c.city)}</div></div></div>${credit}
    <div class="body">
+    ${top}
     ${next}
     ${hasMap?`<div class="mapbox" data-i="${i}"></div>`:""}
     ${tickets}
     <h3>Bring today</h3><div class="chips">${c.bring.map(b=>`<span class="chip">${esc(b)}</span>`).join("")}</div>
-    <h3>Plan ${total?`<span>🚃 ${mins(total)} travel</span>`:""}</h3><ul class="tl">${stops}</ul>
+    <h3>Plan ${total?`<span>🚃 ${mins(total)} travel</span>`:""}</h3><div class="legend"><span class="k-travel">Travel</span><span class="k-sight">Sights</span><span class="k-food">Food</span><span class="k-rest">Rest</span><span class="k-stay">Stay</span></div><ul class="tl">${stops}</ul>
     <h3>Food</h3><div class="food"><div><b>🥗 Veg</b>${esc(c.food.veg)}</div><div><b>🍣 Non-veg</b>${esc(c.food.non)}</div></div>
     <div class="note tip">💡 ${esc(c.tip)}</div>
     ${c.scenic?`<div class="note scenic">🚃 ${esc(c.scenic)}</div>`:""}
@@ -309,12 +353,44 @@ function drawMap(box) {
 }
 const btns = [...dots.children];
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .6) {
-  const i = [...deck.children].indexOf(e.target); btns.forEach((b,j)=>b.classList.toggle("on",i===j));
+  const i = [...deck.children].indexOf(e.target); cur = i; btns.forEach((b,j)=>b.classList.toggle("on",i===j));
   btns[i].scrollIntoView({inline:"center",block:"nearest"});
   const box = e.target.querySelector(".mapbox"); if (box) drawMap(box);
   const nb = e.target.nextElementSibling && e.target.nextElementSibling.querySelector(".mapbox"); if (nb) drawMap(nb);
 }}), {root:deck, threshold:[.6]});
 [...deck.children].forEach(c => io.observe(c));
+// Board view: every day side by side.
+const board = document.getElementById("board");
+CARDS.forEach((c,i) => {
+  const lv = leaveOf(c);
+  const cards = c.stops.map(s => (s.leg?`<div class="bleg">🚃 ${esc(s.leg[0])} · ${mins(s.leg[1])}</div>`:"") +
+    `<div class="bcard k-${s.k||"sight"}"><small>${esc(s.t)} · ${s.k||"sight"}</small><b>${esc(s.n)}</b></div>`).join("");
+  const col = document.createElement("div"); col.className = "col";
+  col.innerHTML = `<h4>${esc(c.date)}</h4><div class="sub">${esc(c.title)}${lv?` · <b>${lv[0]} ${lv[1]}</b>`:""}</div>${cards}<button data-i="${i}">Open day card ›</button>`;
+  col.querySelector("button").onclick = () => { show("deck"); deck.children[i].scrollIntoView({inline:"center",block:"nearest"}); };
+  board.appendChild(col);
+});
+// Map view: the chosen day's route, big.
+let cur = 0, big = null, bigLayer = null;
+function drawBig(){
+  if (!window.L) return;
+  if (!big){ big = L.map("bigmap",{zoomControl:true,tap:false}); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(big); }
+  if (bigLayer) bigLayer.remove(); bigLayer = L.layerGroup().addTo(big);
+  const c = CARDS[cur], st = c.stops.filter(s => s.ll), pts = st.map(s => s.ll);
+  if (pts.length > 1) L.polyline(pts,{color:"#e0483e",weight:4,dashArray:"6 6"}).addTo(bigLayer);
+  pts.forEach((p,j) => L.marker(p,{icon:L.divIcon({className:"pin",html:String(j+1),iconSize:[24,24]})}).addTo(bigLayer));
+  if (pts.length > 1) big.fitBounds(pts,{padding:[30,30],maxZoom:15}); else if (pts.length) big.setView(pts[0],14); else big.setView([36.2,138.25],5);
+  setTimeout(()=>big.invalidateSize(),50);
+  document.getElementById("maplist").innerHTML = `<h4>${esc(c.date)} · ${esc(c.title)}</h4>` + (st.length ? `<ol>${st.map(s=>`<li>${esc(s.n)} <a class="mapbtn" href="${M(s.map||s.n)}" target="_blank" rel="noopener">📍</a></li>`).join("")}</ol>` : "<p>Flight day, no stops to map.</p>");
+}
+// Tabs.
+const tabs = document.getElementById("tabs");
+function show(v){ ["deck","mapv","board"].forEach(id => document.getElementById(id).classList.toggle("on", id===v));
+  [...tabs.children].forEach(b => b.classList.toggle("on", b.dataset.v===v));
+  dots.style.display = v==="board" ? "none" : "";
+  if (v==="mapv") drawBig(); if (v==="deck") deck.children[cur].scrollIntoView({inline:"center",block:"nearest"}); }
+[...tabs.children].forEach(b => b.onclick = () => show(b.dataset.v));
+btns.forEach((b,i) => b.addEventListener("click", () => { cur = i; btns.forEach((x,j)=>x.classList.toggle("on",i===j)); if (document.getElementById("mapv").classList.contains("on")) drawBig(); }));
 // Open on today's card during the trip, or the card named in the address (#d0406).
 const start = location.hash ? document.querySelector(location.hash) : document.getElementById("d" + today.slice(5).replace("-",""));
 if (start) setTimeout(() => start.scrollIntoView({inline:"center",block:"nearest"}), 50);
