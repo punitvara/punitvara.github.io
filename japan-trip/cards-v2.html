@@ -85,7 +85,7 @@ footer{font-size:11px;color:var(--muted);padding:4px 16px 24px;text-align:center
   <div class="dots" id="dots"></div>
 </header>
 <main class="deck" id="deck"></main>
-<footer>Swipe for the next day. Tap a stop for details. Ticket ticks are saved on this phone only. Times are a guide; check trains on the day.<br>Photos from Wikimedia Commons, credited on each card. Maps © OpenStreetMap contributors © CARTO.</footer>
+<footer>Swipe for the next day. Tap a stop for details. Ticket ticks are saved on this phone only. Times are a guide; check trains on the day.<br>Photos from Wikimedia Commons, credited on each card. Maps © OpenStreetMap contributors.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const M = q => "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=" + encodeURIComponent(q);
@@ -255,7 +255,7 @@ CARDS.forEach((c,i) => {
     if (s.leg) { total += s.leg[1]; h += `<li class="leg"><span>🚃 ${esc(s.leg[0])} · ${mins(s.leg[1])}</span></li>`; }
     const n = s.ll ? `<span class="n">${++pinNo}</span>` : `<span class="n np">·</span>`;
     const more = (s.go ? `<div class="go">${esc(s.go)}</div>` : "") + (s.map ? `<a class="mapbtn" href="${M(s.map)}" target="_blank" rel="noopener">📍 Directions</a>` : "");
-    h += `<li class="stop"><details>${n}<summary><span class="tm">${esc(s.t)}</span><span class="nm">${esc(s.n)}</span>${more?'<span class="chev">›</span>':''}</summary>${more}</details></li>`;
+    h += `<li class="stop"><details><summary>${n}<span class="tm">${esc(s.t)}</span><span class="nm">${esc(s.n)}</span>${more?'<span class="chev">›</span>':''}</summary>${more}</details></li>`;
     return h;
   }).join("");
   // Next up: only on today's card during the trip.
@@ -302,10 +302,10 @@ function drawMap(box) {
   const i = +box.dataset.i; if (drawn.has(i) || !window.L) return; drawn.add(i);
   const pts = CARDS[i].stops.filter(s => s.ll).map(s => s.ll);
   const map = L.map(box, {zoomControl:false, attributionControl:true, scrollWheelZoom:false, dragging:!L.Browser.mobile, tap:false});
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {subdomains:'abcd', maxZoom:19, attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap contributors'}).addTo(map);
   if (pts.length > 1) L.polyline(pts, {color:"#e0483e", weight:3, dashArray:"6 6"}).addTo(map);
   pts.forEach((p,j) => L.marker(p, {icon:L.divIcon({className:"pin", html:String(j+1), iconSize:[24,24]})}).addTo(map));
-  if (pts.length > 1) map.fitBounds(pts, {padding:[24,24]}); else map.setView(pts[0], 14);
+  if (pts.length > 1) map.fitBounds(pts, {padding:[28,28], maxZoom:15}); else map.setView(pts[0], 14);
 }
 const btns = [...dots.children];
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .6) {
