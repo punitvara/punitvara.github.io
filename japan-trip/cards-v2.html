@@ -12,7 +12,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#14141c;--card:#1f2030;--ink:#ecebf2;--muted:#a3a3b5;--line:#2e2f43;--sakura-soft:#3a2a45}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-header{position:sticky;top:0;z-index:1000;background:var(--indigo);color:#fff;padding:10px 12px 8px}
+header{position:sticky;top:0;z-index:2000;background:var(--indigo);color:#fff;padding:10px 12px 8px}
 header .row{display:flex;align-items:center;gap:10px}
 header a{color:#fff;text-decoration:none;font-size:13px;opacity:.85}
 header h1{font-size:16px;margin:0;flex:1}
@@ -83,6 +83,7 @@ footer{font-size:11px;color:var(--muted);padding:4px 16px 24px;text-align:center
 .tabs button.on{background:#fff;color:var(--indigo)}
 .view{display:none}.view.on{display:block}
 .deck.view.on{display:flex}
+.board.view{display:none}.board.view.on{display:flex}
 .top{display:flex;align-items:flex-start;gap:10px;margin:10px 0 2px}
 .leavebox{flex:0 0 auto;background:var(--bg);border-radius:14px;padding:6px 12px;text-align:right}
 .leavebox small{display:block;font:700 10px/1 inherit;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
@@ -96,6 +97,7 @@ footer{font-size:11px;color:var(--muted);padding:4px 16px 24px;text-align:center
 .k-travel{--kc:#4a7fd4}.k-sight{--kc:#e0483e}.k-food{--kc:#4f9a5d}.k-rest{--kc:#d3a13a}.k-stay{--kc:#8e5fb3}
 .stop .kt{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--kc);flex:0 0 auto}
 .stop details{border-left-color:var(--kc,var(--sakura))}
+.stop .n,.stop .n.np{background:var(--kc,var(--vermilion))}
 .legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted);margin:2px 0 4px}
 .legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--kc);margin-right:4px}
 .board{display:flex;gap:10px;overflow-x:auto;padding:12px;scroll-snap-type:x proximity}
