@@ -73,7 +73,7 @@ h3 span{text-transform:none;letter-spacing:0;font-weight:600}
 .food div{background:var(--bg);border-radius:12px;padding:8px 10px;font-size:13px}
 .food b{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
 .note{border-radius:12px;padding:8px 10px;font-size:13px;margin-top:8px}
-.tip{background:#fff4dc}.alt{background:#e8f3fb}.scenic{background:#eef7ef}
+.opt{background:var(--sakura-soft)}.tip{background:#fff4dc}.alt{background:#e8f3fb}.scenic{background:#eef7ef}
 @media (prefers-color-scheme:dark){.tip{background:#3b321c}.alt{background:#1c2f3d}.scenic{background:#1f3324}}
 footer{font-size:11px;color:var(--muted);padding:4px 16px 24px;text-align:center}
 .leaflet-container{font:inherit}
@@ -270,7 +270,23 @@ const CARDS = [
    tip:"Late-night flight: rest in the afternoon if anyone is tired.",
    backup:"Easier: stay in Kyoto, Haruka direct from Kyoto Station (~75–85 min).",
    scenic:"From Dotonbori: Nankai Rapi:t from Namba, ~34 min.",
-   tickets:[{id:"haruka", l:"Haruka seats", s:"Book ~13 Mar"}] }
+   tickets:[{id:"haruka", l:"Haruka seats", s:"Book ~13 Mar"}] },
+ { d:"optional", id:"kamakura", dot:"⭐ Kamakura", m:[3,2,2], date:"Optional day trip", city:"Kamakura, from Tokyo", title:"Great Buddha and the sea",
+   photo:{p:"2/20/Kamakura_Daibutsu_1.jpg", by:"Dudva", lic:"CC BY-SA 4.0"},
+   swap:"Optional, not in your plan yet. Best fit: Tue 6 Apr in place of teamLab Planets (a weekday, so calmer), but that drops teamLab and your Fuji backup day. Or Sun 4 Apr in place of Asakusa and Skytree, but Kamakura is very busy on Sundays.",
+   bring:["Stroller for the flat parts","Carrier for steps and Komachi-dori","IC cards (work on JR and Enoden)","Light jacket by the sea"],
+   stops:[
+    {t:"9:30", at:"09:30", n:"Kamakura Station", k:"travel", go:"JR Yokosuka Line, direct from Shinagawa, about 50 min, no booking. About ¥740 per adult each way by IC card. Trains every 10 to 15 min.", map:"Kamakura Station", ll:[35.3190,139.5505], leg:["JR Yokosuka Line",50]},
+    {t:"9:45", at:"09:45", n:"Dankazura path to Tsurugaoka Hachimangu", k:"sight", go:"A raised stone path lined with cherry trees, which usually bloom late March to mid-April. Flat, stroller fine. The main hall is up a long stone stairway: carrier, or wait at the bottom.", map:"Tsurugaoka Hachimangu", ll:[35.3260,139.5563], leg:["Walk",10]},
+    {t:"11:30", at:"11:30", n:"Lunch on Komachi-dori", k:"food", go:"Busy shopping lane back toward the station. Carrier is easier here.", map:"Komachi-dori, Kamakura", ll:[35.3212,139.5521], leg:["Walk",10]},
+    {t:"13:00", at:"13:00", n:"Great Buddha (Kotoku-in)", k:"sight", go:"Enoden train from Kamakura to Hase, 3 stops, about 5 min, then a 7 min walk. Open 8:00 to 17:30 in April; adults ¥300, under 6 free. Hase-dera nearby (¥400) has stairs up to its main hall: carrier if you add it.", map:"Kotoku-in Great Buddha, Kamakura", ll:[35.3168,139.5357], leg:["Enoden + walk",15]},
+    {t:"14:30", at:"14:30", n:"Yuigahama beach walk, rest", k:"rest", go:"Flat walk by the sea south of Hase. Too cold to swim in April.", map:"Yuigahama Beach, Kamakura", ll:[35.3108,139.5410], leg:["Walk",15]},
+    {t:"16:00", at:"16:00", n:"Back to Shinagawa", k:"travel", go:"Enoden from Hase to Kamakura, then JR Yokosuka Line direct.", map:"Shinagawa Station", leg:["Enoden + JR",70]}],
+   food:{veg:"Purple sweet potato soft serve and rice crackers on Komachi-dori; soba or udon (ask about dashi)", non:"Shirasu-don, rice with tiny whitebait, Kamakura's local dish"},
+   tip:"Go on a weekday. Kamakura gets very busy on weekends in blossom season.",
+   scenic:"Enoden: stay on a few stops past Hase, toward Kamakurakokomae, where the little train runs along the sea. Then ride back. All train, no winding roads.",
+   backup:"Rain: skip Kamakura, it's almost all outdoors. Keep that day's original plan.",
+   tickets:[] },
 ];
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -317,10 +333,11 @@ CARDS.forEach((c,i) => {
   const tickets = c.tickets.length ? `<div class="tickets">${c.tickets.map(t=>`<label class="ticket" data-k="bk-${t.id}"><input type="checkbox"><div><b>🎟️ ${esc(t.l)}</b>${esc(t.s)}</div></label>`).join("")}</div>` : "";
   const hasMap = c.stops.some(s => s.ll);
   const el = document.createElement("article");
-  el.className = "card"; el.id = "d" + c.d.slice(5).replace("-","");
+  el.className = "card"; el.id = c.id ? "d" + c.id : "d" + c.d.slice(5).replace("-","");
   el.innerHTML = `<div class="photo">${ph}<div class="over"><div class="date">${esc(c.date)}</div><h2>${esc(c.title)}</h2><div class="city">${esc(c.city)}</div></div></div>${credit}
    <div class="body">
     ${top}
+    ${c.swap?`<div class="note opt">⭐ ${esc(c.swap)}</div>`:""}
     ${next}
     ${hasMap?`<div class="mapbox" data-i="${i}"></div>`:""}
     ${tickets}
@@ -333,7 +350,7 @@ CARDS.forEach((c,i) => {
    </div>`;
   deck.appendChild(el);
   const b = document.createElement("button");
-  b.textContent = c.date.replace(/^\w+ /,""); b.onclick = () => el.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+  b.textContent = c.dot || c.date.replace(/^\w+ /,""); b.onclick = () => el.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
   dots.appendChild(b);
 });
 // Ticket ticks, saved on this phone.
